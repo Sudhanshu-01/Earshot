@@ -3,6 +3,7 @@
 import ctypes
 import re
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -61,8 +62,9 @@ class SOCKADDR_BTH(ctypes.Structure):
     ]
 
 
-_winsock = ctypes.windll.ws2_32
-_winsock.WSAStartup(0x0202, ctypes.create_string_buffer(512))
+if sys.platform == "win32":  # linux/transport.py replaces what uses it
+    _winsock = ctypes.windll.ws2_32
+    _winsock.WSAStartup(0x0202, ctypes.create_string_buffer(512))
 
 
 class BluetoothTransport:
@@ -165,7 +167,7 @@ class BluetoothTransport:
             was_connected = self._connected
             self._connected = False
             if self._socket is not None:
-                _winsock.closesocket(self._socket)
+                self._close_socket()
                 self._socket = None
             if self._serial is not None:
                 self._serial.close()
@@ -174,6 +176,9 @@ class BluetoothTransport:
             self._controls["anc_cycle_mask"] = None
         if was_connected:
             self.on_state_change(False)
+
+    def _close_socket(self):
+        _winsock.closesocket(self._socket)
 
     def _open_socket(self) -> bool:
         if not self.target_mac:

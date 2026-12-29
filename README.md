@@ -66,6 +66,14 @@ Get the files from the [latest release](https://github.com/samiifound/Earshot/re
 
 Both apps look for a newer release every six hours and offer to install it. Nothing is installed until you say so.
 
+**Linux (experimental, made for Mint 22 Cinnamon)**
+
+```sh
+sh linux/install.sh
+```
+
+There is no hearing profile or PC-side equalizer, and no update check. To run it without installing, use `python3 app_linux.py` with the packages from `linux/install.sh`.
+
 ## Sync your PC and phone
 
 1. Connect both to the same Wi-Fi.
